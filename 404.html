@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kids World Publication</title>
+<meta name="robots" content="noindex">
+<script>
+/* The site lives on one page with #sections. Send typed addresses such as /shop or /school-lkg to the right section. */
+(function () {
+  var p = location.pathname.replace(/^\/+|\/+$/g, '').replace(/\.html?$/, '').toLowerCase();
+  var ok = /^(home|shop|school(-[a-z]+)?|catalogue(-[a-z0-9-]+)?|book-[a-z0-9-]+|cat-[a-z0-9-]+|age-[a-z0-9-]+|bhakti|bulk|faq|visit|finder|how|play|picks|full-range|classkits|grown-ups)$/.test(p);
+  location.replace('/' + (ok ? '#' + p : (location.hash || '')));
+})();
+</script>
+</head>
+<body><p><a href="/">Kids World Publication</a></p></body>
+</html>
