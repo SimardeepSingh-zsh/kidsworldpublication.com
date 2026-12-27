@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kidsworldpublication.com/sitemap.xml
