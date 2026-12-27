@@ -2796,6 +2796,8 @@ const LS = {
 };
 const overlap = (a, r) => a[0] <= r[1] && a[1] >= r[0];
 const canVT = () => !!document.startViewTransition && !reduced() && !document.querySelector('dialog[open]');
+/* a page transition; a quick second click skips the first one, which is fine, so its promises must not show as console errors */
+const startVT = fn => { const t = document.startViewTransition(fn); [t.ready, t.finished, t.updateCallbackDone].forEach(pr => pr.catch(() => {})); return t; };
 
 /* ---------- state ---------- */
 const blankFilters = () => ({ col: [], age: [], lang: [], fmt: [], min: null, max: null, q: '', sort: 'f', series: null, saved: false });
@@ -3108,8 +3110,8 @@ function route(first) {
   cur = { v: r.v, id: r.id, cls: r.cls, key };
   closeMega();
   if (moving && !first && canVT()) {
-    const vt = document.startViewTransition(apply);
-    vt.finished.finally(() => $$('.card .ph img').forEach(i => { i.style.viewTransitionName = ''; }));
+    const vt = startVT(apply), clear = () => $$('.card .ph img').forEach(i => { i.style.viewTransitionName = ''; });
+    vt.finished.then(clear, clear);
   } else apply();
 }
 
@@ -3201,7 +3203,7 @@ function renderActive() {
   $('#activeChips').innerHTML = ch.join('');
 }
 function shopUpdate(anim) {
-  if (anim && canVT() && cur.v === 'shop') document.startViewTransition(renderShop); else renderShop();
+  if (anim && canVT() && cur.v === 'shop') startVT(renderShop); else renderShop();
   snap();
 }
 
